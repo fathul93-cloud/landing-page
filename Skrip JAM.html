@@ -1,0 +1,95 @@
+<!--
+
+source : https://www.foolishdeveloper.com/2021/06/how-to-create-digital-clock-with-date.html
+
+-->
+
+<div class="box">
+    <span class="hms"></span>
+    <span class="ampm"></span>
+    <br>
+    <span class="date"></span>
+</div>
+
+<!-- XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX -->
+
+<style>
+    .hms {
+        font-size: 30pt;
+        font-weight: 200;
+    }
+    .ampm {
+        font-size: 14pt;
+    }
+    .date {
+        font-size: 10pt;
+    }
+</style>
+
+<!-- XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX -->
+
+<script>
+ function updateTime() {
+  var dateInfo = new Date();
+
+  /* time */
+  var hr,
+    _min = (dateInfo.getMinutes() < 10) ? "0" + dateInfo.getMinutes() : dateInfo.getMinutes(),
+    sec = (dateInfo.getSeconds() < 10) ? "0" + dateInfo.getSeconds() : dateInfo.getSeconds(),
+    ampm = (dateInfo.getHours() >= 12) ? "PM" : "AM";
+
+  // replace 0 with 12 at midnight, subtract 12 from hour if 13–23
+  if (dateInfo.getHours() == 0) {
+    hr = 12;
+  } else if (dateInfo.getHours() > 12) {
+    hr = dateInfo.getHours() - 12;
+  } else {
+    hr = dateInfo.getHours();
+  }
+
+  var currentTime = hr + ":" + _min + ":" + sec;
+
+  // print time
+  document.getElementsByClassName("hms")[0].innerHTML = currentTime;
+  document.getElementsByClassName("ampm")[0].innerHTML = ampm;
+
+  /* date */
+  var dow = [
+      "Ahad",
+      "Senin",
+      "Selasa",
+      "Rabu",
+      "Kamis",
+      "Jum'at",
+      "Sabtu"
+    ],
+    month = [
+      "Januari",
+      "Februari",
+      "Maret",
+      "April",
+      "Mei",
+      "Juni",
+      "Juli",
+      "Agustus",
+      "September",
+      "Oktober",
+      "November",
+      "Desember"
+    ],
+    day  = dateInfo.getDate();
+    year = dateInfo.getFullYear();
+
+  // store date
+  var currentDate = dow[dateInfo.getDay()] + ", " + day + " " + month[dateInfo.getMonth()] + " " + year;
+
+  document.getElementsByClassName("date")[0].innerHTML = currentDate;
+};
+
+// print time and date once, then update them every second
+updateTime();
+setInterval(function() {
+  updateTime()
+}, 1000);
+</script>
+
